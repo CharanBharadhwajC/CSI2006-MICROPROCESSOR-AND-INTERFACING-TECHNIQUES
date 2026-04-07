@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>8086 Microprocessor Simulation</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Instruction-Level Microprocessor Simulation</h2>
+
+  {% if result %}
+    <p><b>Processor:</b> {{ result.processor }}</p>
+    <p><b>Operation:</b> {{ result.operation }}</p>
+    <p><b>File Size:</b> {{ result.file_size }} bytes</p>
+    <p><b>Clock Speed:</b> {{ result.clock_speed_hz }} Hz</p>
+
+    <h3>Instruction Execution Details</h3>
+    <table>
+      <tr>
+        <th>Instruction</th>
+        <th>Description</th>
+        <th>Best Cycles</th>
+        <th>Worst Cycles</th>
+      </tr>
+      {% for i in result.instructions %}
+      <tr>
+        <td>{{ i.instruction }}</td>
+        <td>{{ i.description }}</td>
+        <td>{{ i.best_cycles }}</td>
+        <td>{{ i.worst_cycles }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <p><b>Best Cycles / Byte:</b> {{ result.best_cycles_per_byte }}</p>
+    <p><b>Worst Cycles / Byte:</b> {{ result.worst_cycles_per_byte }}</p>
+    <p><b>Total Execution Cycles:</b> {{ result.total_cycles }}</p>
+    <p><b>Estimated Execution Time:</b> {{ result.time_ms }} ms</p>
+
+    <p style="margin-top:15px;">
+      This simulation analytically evaluates instruction-level execution
+      of secure data processing operations on a classical microprocessor.
+    </p>
+  {% else %}
+    <p>No simulation data available.</p>
+  {% endif %}
+
+  <a href="/dashboard" class="btn">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

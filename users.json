@@ -1,0 +1,17 @@
+{
+    "admin": {
+        "id": "A0001",
+        "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+        "role": "ADMIN"
+    },
+    "charan": {
+        "id": "U1001",
+        "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+        "role": "USER"
+    },
+    "aaa": {
+        "id": "U1002",
+        "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+        "role": "USER"
+    }
+}

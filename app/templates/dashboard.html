@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <div class="top-bar">
+    <h3>Welcome {{ user.username }} ({{ user.role }})</h3>
+    <div>
+      <a href="/upload" class="btn">Upload</a>
+      <a href="/simulation" class="btn">Simulation</a>
+      <a href="/analysis" class="btn">Analysis</a>
+      <a href="/logout" class="btn logout">Logout</a>
+    </div>
+  </div>
+
+  <h3>
+    {% if user.role == "ADMIN" %}
+      All Uploaded Files
+    {% else %}
+      Your Uploaded Files
+    {% endif %}
+  </h3>
+
+  {% if files %}
+  <table>
+    <tr>
+      {% if user.role == "ADMIN" %}
+      <th>Username</th>
+      <th>User ID</th>
+      {% endif %}
+      <th>Record ID</th>
+      <th>Type</th>
+      <th>Access Code</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for f in files %}
+    <tr>
+      {% if user.role == "ADMIN" %}
+      <td>{{ f.username }}</td>
+      <td>{{ f.user_id }}</td>
+      {% endif %}
+      <td>{{ f.record_id }}</td>
+      <td>{{ f.record_type }}</td>
+      <td>{{ f.access_code }}</td>
+      <td>
+        <a href="/view/{{ f.access_code }}" class="btn">View</a>
+        <a href="/download/{{ f.access_code }}" class="btn">Download</a><br><br>
+        <button onclick="copyCode('{{ f.access_code }}')">Copy Code</button><br><br>
+
+        {% if user.role == "ADMIN" %}
+        <form action="/delete/{{ f.access_code }}" method="post" style="display:inline;">
+          <button class="btn logout" onclick="return confirm('Delete this record?')">
+            Delete
+          </button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No files available.</p>
+  {% endif %}
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
