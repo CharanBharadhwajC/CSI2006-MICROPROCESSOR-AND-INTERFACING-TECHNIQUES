@@ -12,7 +12,7 @@ from .storage import (
     delete_record
 )
 from .simulation import simulate_8086
-from .models import get_username_by_id
+from .models import get_username_by_id  # 🔥 NEW
 
 import tempfile
 import os
@@ -24,6 +24,7 @@ import matplotlib.pyplot as plt
 
 main = Blueprint("main", __name__)
 
+# ---------------- AUTH ----------------
 @main.route("/", methods=["GET", "POST"])
 def login():
     if "user_id" in session:
@@ -77,6 +78,7 @@ def logout():
     return redirect("/")
 
 
+# ---------------- DASHBOARD ----------------
 @main.route("/dashboard")
 def dashboard():
     if "user_id" not in session:
@@ -90,6 +92,7 @@ def dashboard():
 
     files = list_all_files() if user["role"] == "ADMIN" else list_user_files(user["id"])
 
+    # 🔥 ADD USERNAME FOR ADMIN VIEW
     if user["role"] == "ADMIN":
         for f in files:
             f["username"] = get_username_by_id(f["user_id"])
@@ -97,6 +100,7 @@ def dashboard():
     return render_template("dashboard.html", user=user, files=files)
 
 
+# ---------------- UPLOAD ----------------
 @main.route("/upload", methods=["GET", "POST"])
 def upload():
     if "user_id" not in session:
@@ -126,6 +130,7 @@ def upload():
     return render_template("upload.html")
 
 
+# ---------------- VIEW ----------------
 @main.route("/view/<access_code>")
 def view_file(access_code):
     if "user_id" not in session:
@@ -159,6 +164,7 @@ def view_file(access_code):
     )
 
 
+# ---------------- DOWNLOAD ----------------
 @main.route("/download/<access_code>")
 def download_file(access_code):
     if "user_id" not in session:
@@ -190,6 +196,7 @@ def download_file(access_code):
     )
 
 
+# ---------------- DELETE ----------------
 @main.route("/delete/<access_code>", methods=["POST"])
 def delete_file(access_code):
     if "user_id" not in session or session["role"] != "ADMIN":
@@ -207,6 +214,7 @@ def delete_file(access_code):
     return redirect("/dashboard")
 
 
+# ---------------- ANALYSIS ----------------
 @main.route("/analysis")
 def analysis():
     if "user_id" not in session:
@@ -271,6 +279,7 @@ def analysis():
     return render_template("analysis.html", graphs=graphs)
 
 
+# ---------------- SIMULATION ----------------
 @main.route("/simulation")
 def simulation():
     if "user_id" not in session:

@@ -5,6 +5,7 @@ import shutil
 
 BASE_PATH = "secure_storage/users"
 
+# ---------------- STORE FILE ----------------
 def store_file(user_id, record_type, encrypted_data, original_filename, mime_type):
     record_id = str(uuid.uuid4())[:8]
 
@@ -31,6 +32,8 @@ def store_file(user_id, record_type, encrypted_data, original_filename, mime_typ
 
     return access_code
 
+
+# ---------------- LIST FILES FOR ONE USER ----------------
 def list_user_files(user_id):
     records = []
     user_path = os.path.join(BASE_PATH, user_id)
@@ -51,6 +54,8 @@ def list_user_files(user_id):
 
     return records
 
+
+# ---------------- LIST FILES FOR ADMIN ----------------
 def list_all_files():
     records = []
 
@@ -75,6 +80,8 @@ def list_all_files():
 
     return records
 
+
+# ---------------- GET FILE BY ACCESS CODE ----------------
 def get_file_by_code(access_code):
     try:
         user_id, record_id = access_code.split("_", 1)
@@ -102,6 +109,8 @@ def get_file_by_code(access_code):
 
     return None
 
+
+# ---------------- ADMIN DELETE ----------------
 def delete_record(record_path):
     if os.path.exists(record_path):
         shutil.rmtree(record_path)

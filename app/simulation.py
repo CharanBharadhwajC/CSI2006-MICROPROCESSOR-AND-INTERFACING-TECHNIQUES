@@ -2,6 +2,7 @@ import csv
 import os
 from datetime import datetime
 
+# ---------------- PROCESSOR PROFILES ----------------
 PROCESSORS = {
     "8086": {
         "clock_speed_hz": 5_000_000,
@@ -16,6 +17,7 @@ PROCESSORS = {
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 LOG_FILE = os.path.join(BASE_DIR, "simulation_logs.csv")
 
+# ---------------- INSTRUCTION PROFILES ----------------
 INSTRUCTION_PROFILES = {
     "UPLOAD": [
         ("MOV AL, [DATA]", "Load plaintext byte", 8, 12),
@@ -50,6 +52,7 @@ CSV_HEADER = [
     "execution_time_ms"
 ]
 
+# ---------------- LOGGING ----------------
 def log_simulation(result):
     write_header = not os.path.exists(LOG_FILE)
 
@@ -70,6 +73,8 @@ def log_simulation(result):
             result["time_ms"]
         ])
 
+
+# ---------------- SIMULATION CORE ----------------
 def simulate_8086(file_size, operation, processor="8086"):
     if processor not in PROCESSORS:
         raise ValueError("Unsupported processor")
