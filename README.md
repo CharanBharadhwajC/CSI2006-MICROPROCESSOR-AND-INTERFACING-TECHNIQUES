@@ -1,10 +1,1 @@
----
-title: Microprocessor And Interfacing Techniques
-emoji: 🏃
-colorFrom: red
-colorTo: gray
-sdk: docker
-pinned: false
----
-
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+https://huggingface.co/spaces/CharanBharadhwaj/microprocessor-and-interfacing-techniques
